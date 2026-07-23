@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#090909,#1b0033,#42003d);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+#bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:1;}
+}
+
+.heart{
+position:absolute;
+color:#ff4d88;
+font-size:20px;
+animation:float 7s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+.card{
+width:90%;
+max-width:420px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+text-align:center;
+box-shadow:0 0 30px rgba(255,0,150,.3);
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.9);}
+to{opacity:1;}
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #ff4d88;
+}
+
+.hidden{
+display:none;
+}
+
+#cake{
+font-size:90px;
+cursor:pointer;
+margin:20px;
+transition:.3s;
+}
+
+#cake:hover{
+transform:scale(1.1);
+}
+
+#letter{
+margin-top:20px;
+font-size:18px;
+line-height:1.7;
+min-height:170px;
+white-space:pre-wrap;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.footer{
+margin-top:15px;
+font-size:14px;
+opacity:.8;
+}
+
+@media(max-width:600px){
+.card{
+padding:20px;
+}
+#letter{
+font-size:16px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+
+<div id="page1">
+
+<h1>🎂 Happy Birthday ❤️</h1>
+
+<p style="margin-top:15px;">
+A little surprise is waiting for you...
+</p>
+
+<button onclick="next1()">
+Open Surprise 💌
+</button>
+
+</div>
+
+<div id="page2" class="hidden">
+
+<h2>Make a Wish ✨</h2>
+
+<div id="cake" onclick="cakeClick()">
+🎂
+</div>
+
+<p>
+Click the cake
+</p>
+
+</div>
+
+<div id="page3" class="hidden">
+
+<h2>❤️ For You ❤️</h2>
+
+<div id="letter"></div>
+
+<button onclick="hearts()">
+Send Love ❤️
+</button>
+
+<div class="footer">
+Made with ❤️
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const bg=document.getElementById("bg");
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+bg.appendChild(s);
+
+}
+
+function floatingHearts(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+
+}
+
+setInterval(floatingHearts,350);
+
+function next1(){
+
+document.getElementById("page1").classList.add("hidden");
+
+document.getElementById("page2").classList.remove("hidden");
+
+}
+
+function cakeClick(){
+
+confetti();
+
+document.getElementById("page2").classList.add("hidden");
+
+document.getElementById("page3").classList.remove("hidden");
+
+type();
+
+}
+
+const message=`Happy Birthday to the one who has stolen my heart, mesmerized my soul, and transformed my life in ways I never thought possible.
+
+I love you more than words can express. ❤️
+
+May your smile always shine brighter than the stars.
+
+May every dream you have come true.
+
+Thank you for making my life more beautiful just by being in it.
+
+Happy Birthday ❤️`;
+
+let i=0;
+
+function type(){
+
+if(i<message.length){
+
+document.getElementById("letter").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(type,35);
+
+}
+
+}
+
+const canvas=document.getElementById("canvas");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+let pieces=[];
+
+function confetti(){
+
+for(let i=0;i<200;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+
+y:-20,
+
+r:Math.random()*6+3,
+
+dx:(Math.random()-0.5)*4,
+
+dy:Math.random()*4+2
+
+});
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach((p,index)=>{
+
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+
+ctx.fillRect(p.x,p.y,p.r,p.r);
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+if(p.y>canvas.height)
+
+pieces.splice(index,1);
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+function hearts(){
+
+for(let i=0;i<50;i++){
+
+setTimeout(floatingHearts,i*80);
+
+}
+
+alert("❤️ Happy Birthday ❤️");
+}
+
+window.onresize=()=>{
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+}
+
+</script>
+
+</body>
+</html>
